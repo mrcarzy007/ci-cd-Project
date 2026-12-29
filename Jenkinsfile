@@ -43,7 +43,7 @@ pipeline {
         stage("3 Docker build"){
             steps{
                echo "Docker build image"
-               sh "docker build -t ${env.IMAGE_URL} ."
+               sh "docker build -t ${env.IMAGE_URI} ."
             }
         }
         stage("4 Trivy Scan"){
