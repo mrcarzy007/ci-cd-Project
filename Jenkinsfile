@@ -15,8 +15,12 @@ pipeline {
     stages {
         stage("1. Git Checkout"){
             steps {
-                git branch: "main"
+                git branch: "main",
                     url: "https://github.com/mrcarzy007/ci-cdProjact.git"
+                    script {
+                    env.IMAGE_TAG = env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : env.BUILD_NUMBER
+                    env.IMAGE_URI = "${env.ECR_REPO}:${env.IMAGE_TAG}"
+                }
             }
         }
         stage('2. SonarQube Analysis & Quality Gate') {
